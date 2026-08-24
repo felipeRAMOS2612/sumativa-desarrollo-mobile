@@ -11,8 +11,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 
-// Pantalla de destino tras un login exitoso. Placeholder simple: en próximas
-// entregas irá el contenido real de la app (traductor, comunicación, etc.).
 @Composable
 fun InicioScreen() {
     Scaffold { innerPadding ->

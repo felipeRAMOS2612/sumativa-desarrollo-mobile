@@ -10,7 +10,6 @@ import com.example.sumativa.ui.screens.LoginScreen
 import com.example.sumativa.ui.screens.RecuperarPasswordScreen
 import com.example.sumativa.ui.screens.RegistroScreen
 
-// Rutas de navegación de la app.
 object Rutas {
     const val LOGIN = "login"
     const val REGISTRO = "registro"

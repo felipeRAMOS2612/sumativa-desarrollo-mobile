@@ -10,7 +10,7 @@ data class Usuario(
     val nombreCompleto: String,
     val correo: String,
     val password: String,
-    val pais: String,
+    val tipoDiscapacidadAuditiva: String,
     val preferenciaComunicacion: PreferenciaComunicacion,
     val aceptaTerminos: Boolean
 )

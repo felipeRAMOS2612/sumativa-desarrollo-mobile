@@ -41,14 +41,13 @@ import com.example.sumativa.data.UsuarioRepository
 import com.example.sumativa.model.PreferenciaComunicacion
 import com.example.sumativa.model.Usuario
 
-private val PAISES_HISPANOHABLANTES = listOf(
-    "Argentina",
-    "Chile",
-    "Colombia",
-    "México",
-    "Perú",
-    "España",
-    "Uruguay"
+private val TIPOS_DISCAPACIDAD_AUDITIVA = listOf(
+    "Hipoacusia leve",
+    "Hipoacusia moderada",
+    "Hipoacusia severa",
+    "Sordera total (cofosis)",
+    "Sordera prelocutiva",
+    "Sordera poslocutiva"
 )
 
 private fun etiquetaPreferencia(preferencia: PreferenciaComunicacion): String = when (preferencia) {
@@ -67,8 +66,8 @@ fun RegistroScreen(
     var correo by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var confirmarPassword by remember { mutableStateOf("") }
-    var paisExpandido by remember { mutableStateOf(false) }
-    var paisSeleccionado by remember { mutableStateOf(PAISES_HISPANOHABLANTES.first()) }
+    var tipoDiscapacidadExpandido by remember { mutableStateOf(false) }
+    var tipoDiscapacidadSeleccionado by remember { mutableStateOf(TIPOS_DISCAPACIDAD_AUDITIVA.first()) }
     var preferenciaSeleccionada by remember { mutableStateOf(PreferenciaComunicacion.LENGUA_DE_SENAS) }
     var aceptaTerminos by remember { mutableStateOf(false) }
     var mensajeError by remember { mutableStateOf<String?>(null) }
@@ -129,30 +128,30 @@ fun RegistroScreen(
             )
 
             ExposedDropdownMenuBox(
-                expanded = paisExpandido,
-                onExpandedChange = { paisExpandido = it }
+                expanded = tipoDiscapacidadExpandido,
+                onExpandedChange = { tipoDiscapacidadExpandido = it }
             ) {
                 OutlinedTextField(
-                    value = paisSeleccionado,
+                    value = tipoDiscapacidadSeleccionado,
                     onValueChange = {},
                     readOnly = true,
-                    label = { Text("País") },
-                    trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = paisExpandido) },
+                    label = { Text("Tipo de discapacidad auditiva") },
+                    trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = tipoDiscapacidadExpandido) },
                     modifier = Modifier
                         .fillMaxWidth()
                         .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
                 )
                 DropdownMenu(
-                    expanded = paisExpandido,
-                    onDismissRequest = { paisExpandido = false },
+                    expanded = tipoDiscapacidadExpandido,
+                    onDismissRequest = { tipoDiscapacidadExpandido = false },
                     modifier = Modifier.exposedDropdownSize()
                 ) {
-                    PAISES_HISPANOHABLANTES.forEach { pais ->
+                    TIPOS_DISCAPACIDAD_AUDITIVA.forEach { tipo ->
                         DropdownMenuItem(
-                            text = { Text(pais) },
+                            text = { Text(tipo) },
                             onClick = {
-                                paisSeleccionado = pais
-                                paisExpandido = false
+                                tipoDiscapacidadSeleccionado = tipo
+                                tipoDiscapacidadExpandido = false
                             }
                         )
                     }
@@ -208,7 +207,7 @@ fun RegistroScreen(
                                     nombreCompleto = nombreCompleto,
                                     correo = correo,
                                     password = password,
-                                    pais = paisSeleccionado,
+                                    tipoDiscapacidadAuditiva = tipoDiscapacidadSeleccionado,
                                     preferenciaComunicacion = preferenciaSeleccionada,
                                     aceptaTerminos = aceptaTerminos
                                 )
@@ -245,7 +244,7 @@ fun RegistroScreen(
             Row(modifier = Modifier.fillMaxWidth()) {
                 Text("Nombre", modifier = Modifier.weight(1f), style = MaterialTheme.typography.labelLarge)
                 Text("Correo", modifier = Modifier.weight(1f), style = MaterialTheme.typography.labelLarge)
-                Text("País", modifier = Modifier.weight(1f), style = MaterialTheme.typography.labelLarge)
+                Text("Tipo de discapacidad", modifier = Modifier.weight(1f), style = MaterialTheme.typography.labelLarge)
             }
             HorizontalDivider()
 
@@ -258,7 +257,7 @@ fun RegistroScreen(
                     Row(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
                         Text(usuario.nombreCompleto, modifier = Modifier.weight(1f))
                         Text(usuario.correo, modifier = Modifier.weight(1f))
-                        Text(usuario.pais, modifier = Modifier.weight(1f))
+                        Text(usuario.tipoDiscapacidadAuditiva, modifier = Modifier.weight(1f))
                     }
                 }
             }

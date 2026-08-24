@@ -4,7 +4,6 @@ import androidx.compose.runtime.mutableStateListOf
 import com.example.sumativa.model.PreferenciaComunicacion
 import com.example.sumativa.model.Usuario
 
-// Repositorio en memoria con usuarios simulados para la demo de autenticación.
 object UsuarioRepository {
 
     val usuarios = mutableStateListOf(
@@ -12,7 +11,7 @@ object UsuarioRepository {
             nombreCompleto = "María Fernández",
             correo = "maria.fernandez@correo.com",
             password = "clave123",
-            pais = "Argentina",
+            tipoDiscapacidadAuditiva = "Hipoacusia leve",
             preferenciaComunicacion = PreferenciaComunicacion.LENGUA_DE_SENAS,
             aceptaTerminos = true
         ),
@@ -20,7 +19,7 @@ object UsuarioRepository {
             nombreCompleto = "Carlos Ramírez",
             correo = "carlos.ramirez@correo.com",
             password = "clave123",
-            pais = "México",
+            tipoDiscapacidadAuditiva = "Hipoacusia moderada",
             preferenciaComunicacion = PreferenciaComunicacion.TEXTO_ESCRITO,
             aceptaTerminos = true
         ),
@@ -28,7 +27,7 @@ object UsuarioRepository {
             nombreCompleto = "Valentina Rojas",
             correo = "valentina.rojas@correo.com",
             password = "clave123",
-            pais = "Colombia",
+            tipoDiscapacidadAuditiva = "Hipoacusia severa",
             preferenciaComunicacion = PreferenciaComunicacion.LECTURA_LABIAL,
             aceptaTerminos = true
         ),
@@ -36,7 +35,7 @@ object UsuarioRepository {
             nombreCompleto = "Diego Morales",
             correo = "diego.morales@correo.com",
             password = "clave123",
-            pais = "Chile",
+            tipoDiscapacidadAuditiva = "Sordera prelocutiva",
             preferenciaComunicacion = PreferenciaComunicacion.LENGUA_DE_SENAS,
             aceptaTerminos = true
         ),
@@ -44,7 +43,7 @@ object UsuarioRepository {
             nombreCompleto = "Sofía Herrera",
             correo = "sofia.herrera@correo.com",
             password = "clave123",
-            pais = "Perú",
+            tipoDiscapacidadAuditiva = "Sordera poslocutiva",
             preferenciaComunicacion = PreferenciaComunicacion.TEXTO_ESCRITO,
             aceptaTerminos = true
         )
