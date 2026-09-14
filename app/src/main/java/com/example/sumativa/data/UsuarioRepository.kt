@@ -60,4 +60,8 @@ object UsuarioRepository {
     fun existeCorreo(correo: String): Boolean {
         return usuarios.any { it.correo.equals(correo, ignoreCase = true) }
     }
+
+    fun buscarPorCorreo(correo: String): Usuario? {
+        return usuarios.firstOrNull { it.correo.equals(correo.trim(), ignoreCase = true) }
+    }
 }

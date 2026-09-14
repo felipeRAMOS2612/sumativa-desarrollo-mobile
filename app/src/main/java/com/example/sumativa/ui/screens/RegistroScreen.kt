@@ -39,6 +39,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import com.example.sumativa.data.UsuarioRepository
 import com.example.sumativa.model.PreferenciaComunicacion
+import com.example.sumativa.model.etiqueta
 import com.example.sumativa.model.Usuario
 
 private val TIPOS_DISCAPACIDAD_AUDITIVA = listOf(
@@ -49,12 +50,6 @@ private val TIPOS_DISCAPACIDAD_AUDITIVA = listOf(
     "Sordera prelocutiva",
     "Sordera poslocutiva"
 )
-
-private fun etiquetaPreferencia(preferencia: PreferenciaComunicacion): String = when (preferencia) {
-    PreferenciaComunicacion.LENGUA_DE_SENAS -> "Lengua de señas"
-    PreferenciaComunicacion.TEXTO_ESCRITO -> "Texto escrito"
-    PreferenciaComunicacion.LECTURA_LABIAL -> "Lectura labial"
-}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -169,7 +164,7 @@ fun RegistroScreen(
                             selected = preferenciaSeleccionada == preferencia,
                             onClick = { preferenciaSeleccionada = preferencia }
                         )
-                        Text(etiquetaPreferencia(preferencia))
+                        Text(preferencia.etiqueta())
                     }
                 }
             }

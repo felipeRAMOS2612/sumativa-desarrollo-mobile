@@ -33,7 +33,7 @@ import com.example.sumativa.data.UsuarioRepository
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LoginScreen(
-    onLoginExitoso: () -> Unit,
+    onLoginExitoso: (String) -> Unit,
     onNavegarARegistro: () -> Unit,
     onNavegarARecuperar: () -> Unit
 ) {
@@ -99,7 +99,7 @@ fun LoginScreen(
                     if (UsuarioRepository.validarCredenciales(correo, password)) {
                         esExito = true
                         mensajeEstado = "Inicio de sesión exitoso"
-                        onLoginExitoso()
+                        onLoginExitoso(correo.trim())
                     } else {
                         esExito = false
                         mensajeEstado = "Correo o contraseña incorrectos"
