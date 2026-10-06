@@ -24,3 +24,6 @@ replay_pid*.log
 # Firma de release (no versionar credenciales ni keystore)
 keystore.properties
 keystore/
+
+# Capturas de validacion en emulador
+capturas/

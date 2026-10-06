@@ -60,20 +60,28 @@ fun HablarScreen(
     val estado by viewModel.estado.collectAsStateWithLifecycle()
     val contexto = LocalContext.current
     var menuCategoriasAbierto by remember { mutableStateOf(false) }
-    var motorListo by remember { mutableStateOf(false) }
+    var estadoMotorDeVoz by remember { mutableStateOf(EstadoMotorDeVoz.PREPARANDO) }
+    var vozEnEspanolDisponible by remember { mutableStateOf(true) }
 
     // El motor de voz se crea junto con la pantalla y se libera al abandonarla,
     // para no dejar el servicio del sistema tomado en segundo plano.
     val motorDeVoz = remember {
         val contenedor = arrayOfNulls<TextToSpeech>(1)
-        contenedor[0] = TextToSpeech(contexto) { estadoMotor ->
-            if (estadoMotor == TextToSpeech.SUCCESS) {
-                contenedor[0]?.language = Locale("es", "CL")
-                motorListo = true
+        contenedor[0] = TextToSpeech(contexto) { resultado ->
+            if (resultado != TextToSpeech.SUCCESS) {
+                // Sin motor de voz instalado o configurado la view no puede hablar:
+                // se informa en pantalla en lugar de dejar el botón inerte.
+                estadoMotorDeVoz = EstadoMotorDeVoz.NO_DISPONIBLE
+                return@TextToSpeech
             }
+            val idioma = contenedor[0]?.setLanguage(Locale("es", "CL"))
+            vozEnEspanolDisponible = idioma != TextToSpeech.LANG_MISSING_DATA &&
+                idioma != TextToSpeech.LANG_NOT_SUPPORTED
+            estadoMotorDeVoz = EstadoMotorDeVoz.LISTO
         }
         requireNotNull(contenedor[0])
     }
+    val motorListo = estadoMotorDeVoz == EstadoMotorDeVoz.LISTO
 
     DisposableEffect(Unit) {
         onDispose {
@@ -163,11 +171,27 @@ fun HablarScreen(
                 }
             }
 
-            if (!motorListo) {
-                Text(
+            when (estadoMotorDeVoz) {
+                EstadoMotorDeVoz.PREPARANDO -> Text(
                     text = "Preparando el motor de voz del dispositivo…",
                     style = MaterialTheme.typography.bodySmall
                 )
+
+                EstadoMotorDeVoz.NO_DISPONIBLE -> Text(
+                    text = "Este dispositivo no tiene un motor de síntesis de voz configurado. " +
+                        "Actívalo en Ajustes › Accesibilidad › Salida de texto a voz y vuelve a " +
+                        "entrar a esta pantalla.",
+                    color = MaterialTheme.colorScheme.error,
+                    style = MaterialTheme.typography.bodySmall
+                )
+
+                EstadoMotorDeVoz.LISTO -> if (!vozEnEspanolDisponible) {
+                    Text(
+                        text = "El dispositivo no tiene instalada la voz en español; " +
+                            "se usará la voz predeterminada del sistema.",
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                }
             }
 
             estado.mensajeError?.let { mensaje ->
@@ -244,3 +268,6 @@ fun HablarScreen(
 }
 
 private const val ID_REPRODUCCION = "sumativa-hablar"
+
+/** Disponibilidad del motor de sintesis de voz del dispositivo. */
+private enum class EstadoMotorDeVoz { PREPARANDO, LISTO, NO_DISPONIBLE }

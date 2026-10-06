@@ -1,7 +1,12 @@
 package com.desarrollomobile.sumativa.navigation
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -40,6 +45,17 @@ fun SumativaNavHost(
     sesionViewModel: SesionViewModel
 ) {
     val usuarioActual by sesionViewModel.usuarioActual.collectAsStateWithLifecycle()
+    val restaurandoSesion by sesionViewModel.restaurandoSesion.collectAsStateWithLifecycle()
+
+    // Mientras se consulta si Firebase mantiene una sesion abierta no se compone el
+    // grafo, para no mostrar el Login y saltar de inmediato al menu.
+    if (restaurandoSesion) {
+        PantallaDeCarga()
+        return
+    }
+
+    // El destino inicial se decide una sola vez, cuando ya se sabe si hay sesion.
+    val destinoInicial = if (usuarioActual != null) Rutas.HOME_MENU else Rutas.LOGIN
 
     val volverAlLogin: () -> Unit = {
         sesionViewModel.cerrarSesion()
@@ -48,7 +64,7 @@ fun SumativaNavHost(
         }
     }
 
-    NavHost(navController = navController, startDestination = Rutas.LOGIN) {
+    NavHost(navController = navController, startDestination = destinoInicial) {
         composable(Rutas.LOGIN) {
             LoginScreen(
                 onLoginExitoso = { usuario ->
@@ -123,6 +139,17 @@ fun SumativaNavHost(
                 )
             }
         }
+    }
+}
+
+/** Indicador mostrado mientras se restaura la sesion guardada por Firebase. */
+@Composable
+private fun PantallaDeCarga() {
+    Box(
+        modifier = Modifier.fillMaxSize(),
+        contentAlignment = Alignment.Center
+    ) {
+        CircularProgressIndicator()
     }
 }
 
