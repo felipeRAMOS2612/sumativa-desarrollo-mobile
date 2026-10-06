@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "553341003870",
+    "firebase_url": "https://sumativa-desarrolloapp-default-rtdb.firebaseio.com",
+    "project_id": "sumativa-desarrolloapp",
+    "storage_bucket": "sumativa-desarrolloapp.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:553341003870:android:f76f21a2cd41278d7d6ccf",
+        "android_client_info": {
+          "package_name": "com.desarrollomobile.sumativa"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDSjxVgYxc9lgs-yBQr1sNqgG1du9SRRes"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
