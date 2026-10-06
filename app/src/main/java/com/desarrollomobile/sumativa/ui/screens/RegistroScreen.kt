@@ -12,6 +12,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -65,15 +66,6 @@ fun RegistroScreen(
 ) {
     val estado by viewModel.estado.collectAsStateWithLifecycle()
     var menuTiposAbierto by remember { mutableStateOf(false) }
-
-    LaunchedEffect(Unit) { viewModel.cargarUsuarios() }
-
-    LaunchedEffect(estado.registroExitoso) {
-        if (estado.registroExitoso) {
-            viewModel.consumirRegistroExitoso()
-            onRegistroExitoso()
-        }
-    }
 
     Scaffold { innerPadding ->
         Column(
@@ -193,6 +185,37 @@ fun RegistroScreen(
                 Text(text = mensaje, color = MaterialTheme.colorScheme.error)
             }
 
+            if (estado.registroExitoso) {
+                // No se navega de inmediato: la persona usuaria confirma que su cuenta
+                // quedó creada y ve su registro reflejado en la tabla de abajo.
+                Card(
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.secondaryContainer
+                    ),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Column(
+                        modifier = Modifier.padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Text("Tu cuenta quedó creada", fontWeight = FontWeight.Bold)
+                        Text(
+                            text = "Ya puedes verla en la tabla de usuarios registrados.",
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                        Button(
+                            onClick = {
+                                viewModel.consumirRegistroExitoso()
+                                onRegistroExitoso()
+                            },
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text("Ir a iniciar sesión")
+                        }
+                    }
+                }
+            }
+
             TextButton(onClick = onNavegarALogin) {
                 Text("¿Ya tienes cuenta? Inicia sesión")
             }
@@ -202,7 +225,12 @@ fun RegistroScreen(
             Text("Usuarios registrados en Firebase", fontWeight = FontWeight.SemiBold)
             if (estado.usuariosRegistrados.isEmpty()) {
                 Text(
-                    text = "Todavía no hay usuarios registrados en la base de datos",
+                    text = if (estado.mensajeTabla == null) {
+                        "La tabla de usuarios registrados se mostrará cuando crees tu cuenta: " +
+                            "leerla requiere una sesión iniciada."
+                    } else {
+                        "No fue posible leer la tabla de usuarios: ${estado.mensajeTabla}"
+                    },
                     style = MaterialTheme.typography.bodySmall
                 )
             } else {

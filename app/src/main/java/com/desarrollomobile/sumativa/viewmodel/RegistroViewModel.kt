@@ -26,7 +26,9 @@ data class EstadoRegistro(
     val cargando: Boolean = false,
     val mensajeError: String? = null,
     val registroExitoso: Boolean = false,
-    val usuariosRegistrados: List<Usuario> = emptyList()
+    val usuariosRegistrados: List<Usuario> = emptyList(),
+    /** Aviso propio de la tabla de usuarios; no se mezcla con los errores del formulario. */
+    val mensajeTabla: String? = null
 )
 
 /**
@@ -112,10 +114,20 @@ class RegistroViewModel(
         _estado.update { it.copy(registroExitoso = false) }
     }
 
+    /**
+     * Lee la tabla de usuarios registrados. El resultado se informa en [EstadoRegistro.mensajeTabla]
+     * y nunca en el mensaje del formulario: la lectura exige sesion iniciada y su fallo no es
+     * un error que la persona que se esta registrando haya cometido.
+     */
     private suspend fun leerUsuariosRegistrados() {
         when (val listado = usuarios.listarUsuarios()) {
-            is Resultado.Exito -> _estado.update { it.copy(usuariosRegistrados = listado.valor) }
-            is Resultado.Error -> _estado.update { it.copy(mensajeError = listado.mensaje) }
+            is Resultado.Exito -> _estado.update {
+                it.copy(usuariosRegistrados = listado.valor, mensajeTabla = null)
+            }
+
+            is Resultado.Error -> _estado.update {
+                it.copy(usuariosRegistrados = emptyList(), mensajeTabla = listado.mensaje)
+            }
         }
     }
 

@@ -10,6 +10,7 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -124,6 +125,31 @@ class RegistroViewModelTest {
         )
         assertFalse(viewModel.estado.value.registroExitoso)
         verify(usuarios, never()).guardarPerfil(any())
+    }
+
+    @Test
+    fun alCrearElViewModel_noSeConsultaLaTablaDeUsuarios() = runTest {
+        RegistroViewModel(autenticacion, usuarios)
+
+        // La pantalla de Registro se abre sin sesion iniciada: leer la tabla en ese
+        // momento provoca un error de permisos y expone datos de otras personas
+        // cuando el SDK responde desde su cache local.
+        verify(usuarios, never()).listarUsuarios()
+    }
+
+    @Test
+    fun cargarUsuarios_sinSesion_noContaminaElMensajeDelFormulario() = runTest {
+        usuarios.stub {
+            onBlocking { listarUsuarios() }.thenReturn(Resultado.Error("Permission denied"))
+        }
+        val viewModel = RegistroViewModel(autenticacion, usuarios)
+
+        viewModel.cargarUsuarios()
+
+        val estado = viewModel.estado.value
+        assertNull(estado.mensajeError)
+        assertEquals("Permission denied", estado.mensajeTabla)
+        assertTrue(estado.usuariosRegistrados.isEmpty())
     }
 
     @Test
